@@ -1,0 +1,15 @@
+{
+  "name": "rsi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remote Service Invoke (RSI): sistema RPC/ORB sobre TCP/IP con SDL, stubs/proxies asíncronos y reflexión en Node.js.",
+  "type": "module",
+  "scripts": {
+    "compile": "node compiler/sdlCompiler.js",
+    "start:server": "node server/index.js",
+    "start:client": "node client/index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
