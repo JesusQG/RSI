@@ -7,7 +7,8 @@
   "scripts": {
     "compile": "node compiler/sdlCompiler.js",
     "start:server": "node server/index.js",
-    "start:client": "node client/index.js"
+    "start:client": "node client/index.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20.0.0"
