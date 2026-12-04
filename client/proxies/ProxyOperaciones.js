@@ -1,24 +1,24 @@
+// Generado por compiler/sdlCompiler.js. Edita el SDL y vuelve a compilar.
 import { SocketClient } from '../../lib/SocketClient.js';
 
-// Stub cliente para invocar métodos remotos de Operaciones
 export class ProxyOperaciones extends SocketClient {
-  // Construye jsonData para Operaciones.Sumar y lo envía por socket
-  async Sumar(x, y) {
-    const jsonData = {
-      nameObject: 'Operaciones',
-      nameMethod: 'Sumar',
-      params: [x, y],
-    };
-    return this.send(jsonData);
+  constructor(host = "localhost", port = 2000) {
+    super(host, port);
   }
 
-  // Construye jsonData para Operaciones.Restar y lo envía por socket
-  async Restar(x, y) {
-    const jsonData = {
-      nameObject: 'Operaciones',
-      nameMethod: 'Restar',
+  async Sumar(x, y) {
+    return this.send({
+      nameObject: "Operaciones",
+      nameMethod: "Sumar",
       params: [x, y],
-    };
-    return this.send(jsonData);
+    });
+  }
+
+  async Restar(x, y) {
+    return this.send({
+      nameObject: "Operaciones",
+      nameMethod: "Restar",
+      params: [x, y],
+    });
   }
 }

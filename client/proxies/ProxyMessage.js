@@ -1,14 +1,16 @@
+// Generado por compiler/sdlCompiler.js. Edita el SDL y vuelve a compilar.
 import { SocketClient } from '../../lib/SocketClient.js';
 
-// Stub cliente para invocar métodos remotos de Message
 export class ProxyMessage extends SocketClient {
-  // Construye jsonData para Message.showMessage y lo envía por socket
+  constructor(host = "localhost", port = 2000) {
+    super(host, port);
+  }
+
   async showMessage(m) {
-    const jsonData = {
-      nameObject: 'Message',
-      nameMethod: 'showMessage',
+    return this.send({
+      nameObject: "Message",
+      nameMethod: "showMessage",
       params: [m],
-    };
-    return this.send(jsonData);
+    });
   }
 }

@@ -16,11 +16,17 @@ async function main() {
     await cli.connect();
     console.log('Sumar(3, 4) =>', await cli.Sumar(3, 4));
     console.log('Restar(10, 4) =>', await cli.Restar(10, 4));
+    console.log('showMessage =>', await cli.showMessage('Hola desde RSI'));
 
+    // Verifica propagación de error remoto desde el Business Object Message
     try {
-      console.log('showMessage =>', await cli.showMessage('Hola desde RSI'));
-    } catch (err) {
-      console.warn('Message pendiente (parte de Jose Guillermo):', formatError(err));
+      await cli.showMessage('   ');
+      throw new Error('El servidor aceptó un mensaje vacío');
+    } catch (error) {
+      if (error.message !== 'El mensaje debe ser un texto no vacío') {
+        throw error;
+      }
+      console.log(`Error remoto esperado: ${error.message}`);
     }
   } finally {
     await cli.disconnect();

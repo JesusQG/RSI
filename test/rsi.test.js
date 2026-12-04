@@ -123,7 +123,8 @@ test('Comunicación TCP asíncrona con ProxyOperaciones y ProxyCli', async () =>
     assert.deepEqual(results, [7, 6, 0, 42, -3]);
 
     await assert.rejects(() => proxy.Sumar('x', 2), /números enteros/);
-    await assert.rejects(() => cli.showMessage('hola'), /TODO: implementar Message\.ShowMessage/);
+    assert.equal(await cli.showMessage('hola'), 'Mensaje recibido: hola');
+    await assert.rejects(() => cli.showMessage('   '), /texto no vacío/);
 
     assert.equal(await cli.Sumar(1, 2), 3);
   } finally {

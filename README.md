@@ -64,7 +64,18 @@ RSI/
 └── package.json
 ```
 
-> **Estado actual**: esqueleto inicial listo para implementar. La división de tareas y el contrato entre módulos están detallados en [CONTRIBUTING.md](./CONTRIBUTING.md).
+> **Estado actual**: integración completa en marcha — implementados el transporte TCP/ORB (`SocketClient`, `ServerSocket`), el compilador SDL (`compiler/sdlCompiler.js`), los proxies generados (`client/proxies/`) y ambos Business Objects (`Operaciones` y `Message`). La división de tareas y el contrato entre módulos están detallados en [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Compilación y validación
+
+No requiere instalar dependencias. Con Node.js >=20:
+
+```bash
+npm run compile
+npm test
+```
+
+El compilador valida `sdl/services.sdl` antes de regenerar `client/proxies/` (`ProxyOperaciones.js`, `ProxyMessage.js`, `ProxyCli.js`), conserva nombres y tipos opcionales como metadatos, y permite sobrescribir host/puerto mediante `new ProxyCli(host, port)`. Las reglas de negocio se validan en cada Business Object (`Operaciones` exige enteros; `Message.ShowMessage` exige texto no vacío).
 
 ## Scripts disponibles
 
@@ -72,4 +83,5 @@ RSI/
 npm run compile       # Ejecuta el compilador SDL (compiler/sdlCompiler.js)
 npm run start:server  # Inicia el servidor RSI (server/index.js)
 npm run start:client  # Ejecuta el cliente de prueba (client/index.js)
+npm test              # Ejecuta todas las pruebas unitarias e integración
 ```
