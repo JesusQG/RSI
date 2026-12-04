@@ -64,7 +64,24 @@ RSI/
 └── package.json
 ```
 
-> **Estado actual**: esqueleto inicial listo para implementar. La división de tareas y el contrato entre módulos están detallados en [CONTRIBUTING.md](./CONTRIBUTING.md).
+> **Estado actual**: implementada la parte de Jose Guillermo (compilador SDL, proxies generados y `Message`). `SocketClient`, `ServerSocket` y `Operaciones` siguen pendientes de Jesus; por tanto todavía no se puede ejecutar la demostración TCP completa. La división de tareas y el contrato entre módulos están detallados en [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Validación de la parte de Jose Guillermo
+
+No requiere instalar dependencias. Con Node.js >=20:
+
+```bash
+npm run compile
+npm test
+```
+
+El compilador valida el SDL antes de escribir los tres proxies. Conserva nombres y tipos opcionales como metadatos; los tipos no se convierten ni se validan automáticamente en los stubs. Los parámetros de `Message.ShowMessage` sí se validan en el Business Object: debe ser texto no vacío y retorna `Mensaje recibido: <texto sin espacios en los extremos>`.
+
+Los archivos de `client/proxies/` se regeneran: cambiar sus métodos desde `sdl/services.sdl`, o su estructura desde el compilador. El contrato oficial conserva únicamente `Operaciones` y `Message`. `ProxyCli()` usa los endpoints del SDL; `ProxyCli(host, port)` permite sobrescribirlos. El compilador admite bloques de hosts distintos, aunque el arranque de múltiples servidores corresponde a la integración del transporte.
+
+Las pruebas verifican el parser, generación repetible, payloads, fachada, cierre parcial y `Message`. Para comprobar las llamadas sin implementar la parte del compañero se usa un doble de `send()`; estas pruebas **no demuestran conectividad TCP**.
+
+Al integrar, `SocketClient.send()` debe añadir/correlacionar `id`, resolver con `result` y rechazar con `Error(error)` cuando `ok` sea falso. `ServerSocket` debe tolerar `showMessage` (SDL) frente a `ShowMessage` (Business Object). El cliente incluye una llamada inválida para comprobar ese error remoto cuando esté listo el transporte. No se requiere balanceador para el flujo del esquema.
 
 ## Scripts disponibles
 

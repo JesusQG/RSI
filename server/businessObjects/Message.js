@@ -2,6 +2,9 @@
 export class Message {
   // Procesa o muestra el mensaje recibido
   ShowMessage(m) {
-    throw new Error('TODO: implementar Message.ShowMessage(m)');
+    if (typeof m !== 'string' || !m.trim()) {
+      throw new TypeError('El mensaje debe ser un texto no vacío');
+    }
+    return `Mensaje recibido: ${m.trim()}`;
   }
 }

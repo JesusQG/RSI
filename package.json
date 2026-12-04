@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "compile": "node compiler/sdlCompiler.js",
+    "test": "node --test",
     "start:server": "node server/index.js",
     "start:client": "node client/index.js"
   },
